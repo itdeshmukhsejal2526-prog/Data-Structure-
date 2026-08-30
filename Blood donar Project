@@ -1,0 +1,154 @@
+# BLOOD DONOR MATCHING SYSTEM
+
+donors = []                 # Array
+queue = []                  # Queue
+stack = []                  # Stack
+
+
+# Linked List Node
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+head = None
+
+
+# Register Donor
+def register_donor():
+    global head
+
+    donor_id = int(input("Enter Donor ID: "))
+    name = input("Enter Donor Name: ")
+    blood = input("Enter Blood Group: ").upper()
+    age = int(input("Enter Age: "))
+    location = input("Enter Location: ")
+
+    donor = [donor_id, name, blood, age, location]
+
+    # Array
+    donors.append(donor)
+
+    # Linked List
+    new = Node(donor_id)
+
+    if head is None:
+        head = new
+    else:
+        temp = head
+        while temp.next:
+            temp = temp.next
+        temp.next = new
+
+    # Stack
+    stack.append(donor_id)
+
+    print("\nDonor Registered Successfully!")
+
+
+# Display Donors
+def display_donors():
+
+    if len(donors) == 0:
+        print("\nNo donors registered.")
+        return
+
+    print("\n===== DONOR DETAILS =====")
+
+    for d in donors:
+        print("ID:", d[0])
+        print("Name:", d[1])
+        print("Blood Group:", d[2])
+        print("Age:", d[3])
+        print("Location:", d[4])
+        print("------------------------")
+
+
+# Search Donor
+def search_donor():
+
+    x = int(input("Enter Donor ID: "))
+
+    # Linear Search
+    for d in donors:
+        if d[0] == x:
+            print("\nDonor Found!")
+            print("ID:", d[0])
+            print("Name:", d[1])
+            print("Blood Group:", d[2])
+            print("Age:", d[3])
+            print("Location:", d[4])
+            return
+
+    print("Donor Not Found.")
+
+
+# Queue
+def blood_queue():
+
+    print("\n1. Add Blood Request")
+    print("2. Process Blood Request")
+    print("3. Display Queue")
+
+    ch = int(input("Enter choice: "))
+
+    if ch == 1:
+        request = input("Enter Patient Name: ")
+        blood = input("Enter Required Blood Group: ").upper()
+
+        queue.append([request, blood])
+
+        print("Blood Request Added.")
+
+    elif ch == 2:
+
+        if len(queue) == 0:
+            print("Queue is Empty.")
+        else:
+            request = queue.pop(0)
+            print("Processed Request:", request)
+
+    elif ch == 3:
+
+        if len(queue) == 0:
+            print("Queue is Empty.")
+        else:
+            print("\nBlood Request Queue:")
+            for q in queue:
+                print(q)
+
+
+# Main Menu
+while True:
+
+    print("\n======================================")
+    print("       BLOOD DONOR MATCHING SYSTEM")
+    print("======================================")
+
+    print("1. Register Donor")
+    print("2. Display Donors")
+    print("3. Search Donor")
+    print("4. Queue")
+    print("5. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        register_donor()
+
+    elif choice == 2:
+        display_donors()
+
+    elif choice == 3:
+        search_donor()
+
+    elif choice == 4:
+        blood_queue()
+
+    elif choice == 5:
+        print("Program Closed.")
+        break
+
+    else:
+        print("Invalid Choice!")
